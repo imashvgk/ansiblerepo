@@ -1,0 +1,42 @@
+---
+
+- name: "This is to test flow of Tasks"
+  hosts: all
+  tasks:
+    - name: "Test block"
+      block:
+      - name: "check hostname"
+        command: hostname
+        register: output_hostname
+      - name: "get output"
+        debug:
+          var: output_hostname.stdout
+      - name: "Install ssh"
+        apt:
+          name: ssh
+          state: present     
+      - name: "1st Task"
+        lineinfile:
+          path: /tmp/line.txt
+          line: "Task1: Line 1"
+          create: yes
+          insertafter: EOF
+        notify: handler1
+      - name: "2nd Task"
+        lineinfile:
+          path: /tmp/line3.txt
+          line: "Task2: Line 2"
+          insertafter: EOF
+      rescue:
+      - name: "This is rescue block"
+        lineinfile:
+          path: /tmp/line.txt
+          line: "This is Rescue line"
+          insertafter: EOF      
+  handlers:
+   - name: "handler1"
+     lineinfile:
+       path: /tmp/line.txt
+       line: "Line 3 - Handler Task"
+       insertafter: EOF    
+

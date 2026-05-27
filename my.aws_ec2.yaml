@@ -1,0 +1,10 @@
+plugin: amazon.aws.aws_ec4
+aws_profile: ansible
+hostnames:
+  - tag:Name
+keyed_groups:
+  - key: placement.region
+    prefix: Region
+    separator: "_"
+compose:
+  ansible_host: private_ip_address

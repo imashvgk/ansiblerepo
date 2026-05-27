@@ -1,0 +1,17 @@
+---
+
+- name: This is for jinja test
+  hosts: all
+  vars_files:
+    tests
+  tasks:
+    - name: This is using template module
+      template:
+        src: template.yaml
+        dest: /tmp/test2
+    - name: TO change the permission of a file
+      file:
+        path: /tmp/test2
+        mode: '664'
+
+

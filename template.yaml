@@ -1,0 +1,5 @@
+{{ansible_facts['default_ipv4']['address']}} {{ansible_facts['hostname']}}
+{% for test in tests%}
+Line {{loop.index}} {{test}}
+{%endfor%}
+Site for {{ansible_hostname}} {{tests[ansible_hostname]}} -- Modified

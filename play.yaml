@@ -1,0 +1,31 @@
+---
+- name: "This is test yaml"
+  hosts: all
+  vars_files: 
+    - user.yaml
+  gather_facts: no
+  force_handlers: yes
+  tasks:
+    - name: "Ping Test"
+      ping:
+    - name: "Install Apache"
+      apt:
+       name: "{{ item }}"
+       state: present
+      loop:
+        - vim
+        - net-tools
+      notify:
+        - restart-service1
+    - name: "To add user"
+      user:
+        name: "{{ userx }}"
+        state: present
+      notify: 
+        - restart-service
+  handlers:
+    - name: "restart-service"
+      service:
+        name: sshasd
+        state: restarted
+

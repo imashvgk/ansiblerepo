@@ -1,0 +1,3 @@
+tests:
+ managenode01: site1
+ server2: site2

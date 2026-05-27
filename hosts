@@ -1,0 +1,9 @@
+[AllServers]
+managenode01
+[India]
+server[01:05]
+[US]
+userver[01:05]
+[Global:children]
+India
+US

@@ -1,0 +1,13 @@
+---
+
+- name: "This is Apache Testing"
+  hosts: all
+  tasks:
+    - name: "Install Apache"
+      apt:
+        name: apache2
+        state: present
+    - name: "Copy index.html"
+      template:
+        src: index.html
+        dest: /var/www/html/index.html
